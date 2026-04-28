@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="br.com.altransportes.motorista" version="1.0.0"
+  xmlns="http://www.w3.org/ns/widgets"
+  xmlns:cdv="http://cordova.apache.org/ns/1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <name>AL Transportes</name>
+  <description>App do Motorista - AL Transportes</description>
+  <author email="contato@altransportes.com.br" href="https://altransportes.com.br">
+    AL Transportes
+  </author>
+
+  <content src="index.html" />
+
+  <!-- ✅ Plugins -->
+  <plugin name="cordova-plugin-geolocation" spec="4.1.0" />
+  <plugin name="cordova-plugin-statusbar" spec="3.0.0" />
+  <plugin name="cordova-plugin-background-mode" spec="0.7.3" />
+
+  <access origin="*" />
+  <allow-intent href="http://*/*" />
+  <allow-intent href="https://*/*" />
+  <allow-navigation href="*" />
+
+  <!-- ✅ Preferências globais -->
+  <preference name="DisallowOverscroll" value="true" />
+  <preference name="android-windowSoftInputMode" value="adjustResize" />
+  <preference name="Orientation" value="portrait" />
+  <preference name="StatusBarOverlaysWebView" value="false" />
+  <preference name="StatusBarBackgroundColor" value="#0a0c10" />
+  <preference name="StatusBarStyle" value="lightcontent" />
+
+  <!-- ✅ Manter app rodando em segundo plano -->
+  <preference name="KeepRunning" value="true" />
+  <preference name="LoadUrlTimeoutValue" value="700000" />
+
+  <platform name="android">
+    <allow-intent href="market:*" />
+
+    <!-- ✅ Permissões de localização -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- ✅ Permissões de rede -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- ✅ Permissões de segundo plano — ESSENCIAIS para não parar com tela bloqueada -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- ✅ SDK -->
+    <preference name="android-minSdkVersion" value="22" />
+    <preference name="android-targetSdkVersion" value="33" />
+
+    <!-- ✅ Evita reinicialização ao voltar para o app -->
+    <preference name="AndroidLaunchMode" value="singleTop" />
+
+    <icon src="res/android/icon.png" />
+  </platform>
+
+</widget>
